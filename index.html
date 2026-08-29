@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>СОСАЛИТИ 2.0 — OGED PRODUCTION</title>
+<style>
+:root{
+ --acid:#ffde4d;--pink:#ff4f9a;--blue:#4d96ff;--green:#64e572;--red:#ff6262;
+ --ink:#080808;--paper:#f5f3ea;--shadow:9px 9px 0 var(--ink);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:
+ radial-gradient(circle at 10% 10%,#fff7a8 0 5%,transparent 6%),
+ radial-gradient(circle at 90% 30%,#b9e0ff 0 7%,transparent 8%),
+ linear-gradient(135deg,#fff7d1,#e7f0ff 50%,#ffd9ec);
+ color:var(--ink);font-family:Impact,"Arial Black",Arial,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#000 0.7px,transparent .7px);background-size:8px 8px;opacity:.035;z-index:999}
+.topbar{position:sticky;top:0;z-index:80;background:#fff;border-bottom:5px solid #000;padding:10px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:26px;background:var(--acid);border:4px solid #000;padding:8px 12px;box-shadow:5px 5px #000;transform:rotate(-1deg)}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav button,.mini-btn{background:#fff;border:3px solid #000;padding:8px 11px;box-shadow:4px 4px #000}
+.nav button.active,.nav button:hover{background:var(--pink);transform:translate(-1px,-1px)}
+.balance{margin-left:auto;background:#000;color:#fff;padding:9px 13px;border:3px solid #000}
+main{width:min(1220px,94vw);margin:28px auto 160px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:22px}
+.card{background:#fff;border:5px solid #000;box-shadow:var(--shadow);padding:22px}
+.hero-main{background:var(--acid);position:relative;overflow:hidden}
+.sticker{display:inline-block;background:#fff;border:4px solid #000;padding:8px 12px;box-shadow:4px 4px #000;transform:rotate(2deg);margin:5px}
+h1{font-size:clamp(52px,10vw,120px);line-height:.78;margin:18px 0}
+h2{font-size:32px;margin:0 0 14px}
+h3{margin:8px 0}
+.hero p{font-family:Arial,sans-serif;font-weight:900;font-size:18px}
+.big-counter{font-size:45px;background:#000;color:var(--green);padding:12px;border:4px solid #000;margin-top:18px}
+.friend-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.friend:nth-child(1){background:#ffd3df}.friend:nth-child(2){background:#d8e8ff}.friend:nth-child(3){background:#d9ffd9}
+.friend .face{font-size:70px}
+.friend .song{font-family:Arial,sans-serif;font-weight:900;background:#fff;border:3px solid #000;padding:10px;margin-top:12px}
+.section{display:none;margin-top:28px}
+.section.active{display:block}
+.music-layout{display:grid;grid-template-columns:1.3fr .7fr;gap:20px}
+.track{display:flex;align-items:center;gap:12px;border:4px solid #000;padding:12px;margin:10px 0;background:#fff;box-shadow:4px 4px #000}
+.track:hover{transform:translate(-2px,-2px)}
+.track button{width:48px;height:48px;border:3px solid #000;background:var(--acid)}
+.track small{display:block;font-family:Arial;font-weight:700}
+.player{position:sticky;top:74px;background:#171717;color:#fff;border:5px solid #000;box-shadow:var(--shadow);padding:18px}
+.player .screen{background:#081b0d;color:#5cff7c;border:3px solid #555;padding:10px;font-family:monospace;min-height:65px}
+.controls{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.controls button{border:3px solid #000;padding:10px 14px;background:var(--acid)}
+input[type=range]{accent-color:#ff4f9a;width:100%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.chat{display:grid;grid-template-columns:250px 1fr;gap:15px}
+.chat-side{background:var(--blue);border:5px solid #000;box-shadow:var(--shadow);padding:15px}
+.chat-main{background:#fff;border:5px solid #000;box-shadow:var(--shadow);padding:15px}
+.messages{height:430px;overflow:auto;border:4px solid #000;padding:10px;background:#eef1f4}
+.msg{margin:8px 0;max-width:85%;border:3px solid #000;padding:9px;background:#fff}
+.msg.me{margin-left:auto;background:var(--acid)}
+.msg b{display:block}.chat-form{display:flex;gap:8px;margin-top:10px}
+.chat-form input{flex:1;border:4px solid #000;padding:12px}
+.chat-form button{border:4px solid #000;background:var(--pink);padding:10px 16px}
+.clicker{text-align:center;background:#e9d7ff}
+.token{font-size:60px;margin:20px auto;display:block;width:180px;height:180px;border-radius:50%;background:var(--acid);border:7px solid #000;box-shadow:12px 12px #000;transition:.08s}
+.token:active{transform:translate(8px,8px) rotate(5deg);box-shadow:4px 4px #000}
+.progress{height:28px;border:4px solid #000;background:#fff;margin:15px 0}.progress i{display:block;height:100%;width:0;background:var(--green)}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:15px}.shop-card{border:4px solid #000;background:#fff;padding:15px;box-shadow:6px 6px #000}.shop-card img{width:100%;height:190px;object-fit:contain;background:#f4f4f4}
+.meme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.meme-box{border:4px solid #000;background:#fff;padding:15px;box-shadow:6px 6px #000}
+.meme-result{min-height:100px;background:#222;color:#fff;border:4px solid #000;padding:20px;font-family:Arial;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;text-align:center}
+.meme-box button{margin-top:10px;background:var(--acid);border:3px solid #000;padding:10px}
+.bush-footer{position:fixed;left:0;right:0;bottom:0;height:125px;z-index:70;pointer-events:none;overflow:visible}
+.bushes{position:absolute;inset:auto 0 0;height:100px;background:
+ radial-gradient(ellipse at 10% 90%,#195b2c 0 28%,transparent 29%),
+ radial-gradient(ellipse at 25% 100%,#26743a 0 32%,transparent 33%),
+ radial-gradient(ellipse at 45% 100%,#145326 0 35%,transparent 36%),
+ radial-gradient(ellipse at 65% 100%,#26743a 0 32%,transparent 33%),
+ radial-gradient(ellipse at 85% 100%,#145326 0 34%,transparent 35%),#164c24;
+ border-top:5px solid #000}
+.pop-person{position:absolute;right:7%;bottom:55px;width:150px;transform:translateY(130px) rotate(4deg);opacity:0;transition:.45s cubic-bezier(.2,1.5,.4,1);filter:drop-shadow(7px 7px 0 #000)}
+.bush-footer:hover .pop-person{transform:translateY(0) rotate(-2deg);opacity:1}
+.bush-label{position:absolute;right:10px;top:4px;background:var(--acid);border:3px solid #000;padding:6px;opacity:0;transition:.25s}
+.bush-footer:hover .bush-label{opacity:1}
+.chicken{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;background:#ffd6e8}
+.chicken img{width:100%;max-height:300px;object-fit:contain;border:4px solid #000;background:#fff}
+.chicken-copy{font-size:38px}.lick{font-size:55px;display:none;animation:lick .55s ease-out}
+@keyframes lick{0%{transform:scale(.2) rotate(-20deg);opacity:0}70%{transform:scale(1.3) rotate(8deg)}100%{transform:scale(1);opacity:1}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal.hidden{display:none}.modal-card{max-width:900px;width:100%;background:#fff;border:6px solid #000;box-shadow:14px 14px #000;padding:24px;position:relative}
+.close{position:absolute;right:12px;top:12px;border:4px solid #000;background:var(--red);font-size:24px;width:48px;height:48px}
+.captcha-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
+.captcha-choice{border:5px solid #000;background:#f2f2f2;min-height:230px;padding:8px;box-shadow:7px 7px #000}
+.captcha-choice img{width:100%;height:190px;object-fit:contain}.captcha-choice:hover{transform:translateY(-5px)}
+.result-ok{display:none;background:var(--green);border:4px solid #000;padding:15px;margin-top:15px;font-size:22px}
+.result-ok.show{display:block}
+#chatConfigNote{font-family:Arial;font-weight:700;font-size:13px;margin-top:12px}
+.footer-note{font-family:Arial;font-weight:800;text-align:center;margin:40px 0}
+@media(max-width:850px){
+ .hero,.music-layout,.chat,.chicken{grid-template-columns:1fr}
+ .friend-grid,.meme-grid{grid-template-columns:1fr}
+ .shop{grid-template-columns:1fr}
+ .player{position:static}
+ .pop-person{right:25%}
+ .chat-side{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+ <div class="logo">СОСАЛИТИ 2.0</div>
+ <div class="nav">
+  <button class="active" data-tab="home">🏠 Главная</button>
+  <button data-tab="music">🎵 Музыка</button>
+  <button data-tab="chat">💬 Чат</button>
+  <button data-tab="clicker">🪙 Жетоны</button>
+  <button data-tab="memes">🤪 Мемоген</button>
+  <button data-tab="calls">📞 Сброс</button>
+ </div>
+ <div class="balance">🪙 <span id="topCoins">0</span></div>
+</div>
+
+<main>
+<section id="home" class="section active">
+ <div class="hero">
+  <div class="card hero-main">
+   <span class="sticker">🔥 OGED FM</span>
+   <span class="sticker">🐒 ЫЫЫ</span>
+   <span class="sticker">📞 СБРОС</span>
+   <h1>СОСАЛИТИ</h1>
+   <p>Официальная мемная штаб-квартира троих легенд. Музыка, чат, жетоны, кусты, Огедка и слишком много локального лора.</p>
+   <div class="big-counter">АКТИВНЫЕ СЛУШАТЕЛИ: <span id="listeners">3</span> 👁️</div>
+  </div>
+  <div class="card">
+   <h2>⚡ Сегодня в СОСАЛИТИ</h2>
+   <p>🍳 skovorodya — «два мешка — дары»</p>
+   <p>💀 vik_kor — «Каникулы в Огедово»</p>
+   <p>🗿 Снежана — «Огузки построились»</p>
+   <hr>
+   <button class="mini-btn" onclick="showTab('music')">▶ Открыть OGED FM</button>
+   <button class="mini-btn" onclick="showTab('clicker')">🪙 Кликать жетоны</button>
+  </div>
+ </div>
+
+ <div class="friend-grid">
+  <div class="card friend"><div class="face">🍳</div><h2>skovorodya</h2><div class="song">🎵 Два мешка — дары</div></div>
+  <div class="card friend"><div class="face">💀</div><h2>vik_kor</h2><div class="song">🎵 Каникулы в Огедово</div></div>
+  <div class="card friend"><div class="face">🗿</div><h2>Снежана</h2><div class="song">🎵 Огузки построились</div></div>
+ </div>
+
+ <div class="card chicken" style="margin-top:22px">
+   <img src="assets/chicken.jpg" alt="Куриные лапы">
+   <div>
+    <div class="sticker">🐔 СЕКРЕТНЫЙ ОБЪЕКТ</div>
+    <div class="chicken-copy">ВЫЛЕЖИ ДО БЛЕСКА</div>
+    <p style="font-family:Arial;font-weight:800">Нажми на лапы. Ничего страшного не произойдёт. Наверное.</p>
+    <button class="mini-btn" onclick="lickChicken()">👅 ВЫЛЕЖАТЬ</button>
+    <span class="lick" id="lick">👅💦</span>
+   </div>
+ </div>
+</section>
+
+<section id="music" class="section">
+ <div class="music-layout">
+  <div class="card">
+   <h2>🎵 OGED FM — плейлист</h2>
+   <div id="tracks"></div>
+   <p style="font-family:Arial;font-weight:700">Все локальные MP3 лежат в <code>assets/</code>. Можно просто заменить файлы, сохранив имена.</p>
+  </div>
+  <div class="player">
+   <div class="screen">
+    <div id="nowTitle">OGED FM // READY</div>
+    <div id="nowTime">00:00 / 00:00</div>
+   </div>
+   <audio id="audio" preload="metadata"></audio>
+   <div class="controls">
+    <button onclick="prevTrack()">⏮</button><button onclick="togglePlay()" id="playBtn">▶</button><button onclick="nextTrack()">⏭</button>
+   </div>
+   <input id="seek" type="range" min="0" max="100" value="0">
+   <input id="volume" type="range" min="0" max="1" step=".01" value=".8">
+   <button class="mini-btn" style="width:100%;margin-top:10px;background:#ff6262" onclick="tomato()">🍅 ПОМ И Д О Р</button>
+  </div>
+ </div>
+</section>
+
+<section id="chat" class="section">
+ <div class="chat">
+  <div class="chat-side">
+   <h2>💬 ЧАТ</h2>
+   <label>Твой ник</label>
+   <input id="nick" style="width:100%;border:4px solid #000;padding:10px;margin:8px 0" placeholder="например skovorodya">
+   <button class="mini-btn" onclick="saveNick()">Сохранить ник</button>
+   <div id="chatConfigNote">Локальный режим включён. Для настоящего общего чата между разными устройствами нужен backend.</div>
+   <hr>
+   <p>🟢 skovorodya</p><p>🟢 vik_kor</p><p>🟢 Снежана</p>
+  </div>
+  <div class="chat-main">
+   <h2>ОГЕДОВСКИЙ ЧАТ</h2>
+   <div class="messages" id="messages"></div>
+   <div class="chat-form"><input id="chatInput" placeholder="Напиши что-нибудь..."><button onclick="sendMsg()">SEND</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="clicker" class="section">
+ <div class="card clicker">
+  <span class="sticker">🪙 OGED ECONOMY</span>
+  <h1 style="font-size:70px">ЖЕТОНЫ ОГЕДА</h1>
+  <p style="font-family:Arial;font-weight:900;font-size:20px">Кликай. Копи. Покупай Fairy. Повторяй.</p>
+  <button class="token" onclick="clickToken()">🪙</button>
+  <div style="font-size:32px">Жетоны: <b id="clickCoins">0</b></div>
+  <div class="progress"><i id="progress"></i></div>
+  <div class="shop">
+   <div class="shop-card">
+    <h2>🧚 FAIRY</h2>
+    <img src="assets/fairy.png" alt="Fairy">
+    <p style="font-family:Arial;font-weight:900">Цена: 1000 жетонов</p>
+    <button class="mini-btn" onclick="buyFairy()">КУПИТЬ</button>
+   </div>
+   <div class="shop-card">
+    <h2>🍅 ПОМИДОР</h2>
+    <div style="font-size:100px;text-align:center">🍅</div>
+    <p style="font-family:Arial;font-weight:900">Цена: 250 жетонов. Даёт право нажимать на звук помидора.</p>
+    <button class="mini-btn" onclick="tomato()">ИСПОЛЬЗОВАТЬ</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="memes" class="section">
+ <div class="card">
+  <h2>🤪 МЕМНЫЙ ГЕНЕРАТОР СОСАЛИТИ</h2>
+  <div class="meme-grid">
+   <div class="meme-box"><div class="meme-result" id="memeResult">Нажми кнопку</div><button onclick="generateMeme()">ГЕНЕРИРОВАТЬ</button></div>
+   <div class="meme-box"><h3>📜 ЦИТАТА</h3><div class="meme-result" id="quoteResult">—</div><button onclick="generateQuote()">СЛУЧАЙНАЯ ЦИТАТА</button></div>
+   <div class="meme-box"><h3>🎰 КТО?</h3><div class="meme-result" id="whoResult">?</div><button onclick="who()">КТО СЕГОДНЯ ОГЕД?</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="calls" class="section">
+ <div class="card" style="background:#111;color:#fff">
+  <h2>📞 СБРОС ЗВОНКА — СОСАЛИТИ EDITION</h2>
+  <p style="font-family:Arial;font-weight:700">Отдельная мини-игра. Сбросы дают жетоны.</p>
+  <div style="background:#050505;border:4px solid #555;padding:25px;text-align:center">
+   <div id="callAvatar" style="font-size:100px">🗿</div>
+   <div id="caller" style="font-size:42px">Снежана</div>
+   <div id="callReason" style="font-family:Arial;color:#aaa;margin:8px">Входящий из Огедово</div>
+   <div style="display:flex;justify-content:center;gap:20px;margin-top:25px">
+    <button class="call-btn" onclick="rejectCall()" style="background:#ff5252;border:5px solid #000;border-radius:50%;width:90px;height:90px;font-size:35px">📞</button>
+    <button class="call-btn" onclick="acceptCall()" style="background:#5ce87a;border:5px solid #000;border-radius:50%;width:90px;height:90px;font-size:35px">📱</button>
+   </div>
+  </div>
+  <div class="card" style="margin-top:25px;color:#000;background:#ffe4ef">
+   <h2>📊 СТАТИСТИКА</h2>
+   <p>Сбросов: <b id="rejects">0</b> | Принято: <b id="accepted">0</b> | Серия: <b id="streak">0</b></p>
+   <div id="callMeme" style="border:4px solid #000;background:#fff;padding:15px;font-family:Arial;font-weight:900">Ждём звонка...</div>
+  </div>
+ </div>
+</section>
+
+<div class="footer-note">oged production, by skovorodya • СОСАЛИТИ 2.0</div>
+</main>
+
+<div class="bush-footer">
+ <div class="bush-label">👀 КУСТЫ СМОТРЯТ НА ТЕБЯ</div>
+ <img class="pop-person" src="assets/skovorodya-photo.jpg" alt="Фото для прикола из кустов">
+ <div class="bushes"></div>
+</div>
+
+<div class="modal" id="captcha">
+ <div class="modal-card">
+  <button class="close" id="captchaClose" style="display:none" onclick="closeCaptcha()">×</button>
+  <div class="sticker">🚨 ВХОД В СОСАЛИТИ</div>
+  <h1 style="font-size:65px;margin:15px 0">КАПЧА</h1>
+  <p style="font-family:Arial;font-weight:900;font-size:18px">Нажми на <b>ОГЕДКУ</b> среди трёх шоколадок.</p>
+  <div class="captcha-grid">
+   <button class="captcha-choice" onclick="captchaWrong(this)"><div style="font-size:100px">🍫</div><b>ШОКОЛАД №1</b></button>
+   <button class="captcha-choice" onclick="captchaRight()"><img src="assets/ogedka.jpg" alt="Огедка"><b>ОГЕДКА</b></button>
+   <button class="captcha-choice" onclick="captchaWrong(this)"><div style="font-size:100px">🍫</div><b>ШОКОЛАД №3</b></button>
+  </div>
+  <div class="result-ok" id="captchaOk">✅ ПРАВИЛЬНО! Ты нашёл ОГЕДКУ. <span style="float:right">×</span></div>
+ </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const tracks=[
+ ["Два мешка — дары","skovorodya","assets/dva-meshka-dary.mp3"],
+ ["Каникулы в Огедово","vik_kor","assets/kanikuly-v-ogedovo.mp3"],
+ ["Огузки построились","Снежана","assets/oguzki-postroilis.mp3"],
+ ["Надувной пес","СОСАЛИТИ","assets/nadutnoi-pes.mp3"],
+ ["Огеда Пенис","СОСАЛИТИ","assets/ogeda-penis.mp3"],
+ ["Тайны Огедово","OGED FM","assets/tayny-ogedovo.mp3"],
+ ["Ракунчик за лайк","OGED FM","assets/rakunchik-za-layk.mp3"],
+ ["Сковорода против Forsaken","skovorodya","assets/skovoroda-protiv-forsaken.mp3"]
+];
+let trackIndex=0;
+const audio=$("#audio");
+function renderTracks(){
+ $("#tracks").innerHTML=tracks.map((t,i)=>`<div class="track">
+ <button onclick="playTrack(${i})">▶</button><div><b>${t[0]}</b><small>${t[1]}</small></div>
+ </div>`).join("");
+}
+function playTrack(i){trackIndex=i;audio.src=tracks[i][2];$("#nowTitle").textContent=tracks[i][0]+" // "+tracks[i][1];audio.play();$("#playBtn").textContent="⏸";}
+function togglePlay(){if(!audio.src){playTrack(0);return} audio.paused?(audio.play(),$("#playBtn").textContent="⏸"):(audio.pause(),$("#playBtn").textContent="▶")}
+function prevTrack(){playTrack((trackIndex-1+tracks.length)%tracks.length)}
+function nextTrack(){playTrack((trackIndex+1)%tracks.length)}
+audio.addEventListener("timeupdate",()=>{if(audio.duration){$("#seek").value=audio.currentTime/audio.duration*100;$("#nowTime").textContent=fmt(audio.currentTime)+" / "+fmt(audio.duration)}})
+audio.addEventListener("ended",nextTrack)
+$("#seek").oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*$("#seek").value/100}
+$("#volume").oninput=()=>audio.volume=$("#volume").value;
+function fmt(s){if(!isFinite(s))return"00:00";return String(Math.floor(s/60)).padStart(2,"0")+":"+String(Math.floor(s%60)).padStart(2,"0")}
+function tomato(){const a=new Audio("assets/tomato.mp3");a.play().catch(()=>{});toast("🍅 ПОМИДОР АКТИВИРОВАН")}
+function showTab(id){$$(".section").forEach(x=>x.classList.remove("active"));$("#"+id).classList.add("active");$$(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));scrollTo({top:0,behavior:"smooth"})}
+$$(".nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+let coins=Number(localStorage.getItem("ogedCoins")||0);
+function setCoins(){localStorage.setItem("ogedCoins",coins);$("#topCoins").textContent=coins;$("#clickCoins").textContent=coins;$("#progress").style.width=Math.min(100,coins%1000/10)+"%"}
+function clickToken(){coins++;setCoins();if(coins%100===0)toast("🪙 +100? Нет, по одному. Уже "+coins+"!")}
+function buyFairy(){if(coins>=1000){coins-=1000;setCoins();$("#memeResult").textContent="🧚 FAIRY КУПЛЕНА. ЛЕГЕНДАРНЫЙ ДРОП.";toast("🧚 FAIRY ПОЛУЧЕНА!")}else toast("❌ Нужно 1000 жетонов")}
+function saveNick(){let n=$("#nick").value.trim();if(!n)return;localStorage.setItem("ogedNick",n);toast("💬 Ник сохранён: "+n)}
+let messages=JSON.parse(localStorage.getItem("ogedMessages")||"[]");
+function renderChat(){let box=$("#messages");box.innerHTML=messages.map(m=>`<div class="msg ${m.nick===localStorage.getItem("ogedNick")?"me":""}"><b>${esc(m.nick)}</b>${esc(m.text)}</div>`).join("");box.scrollTop=box.scrollHeight}
+function sendMsg(){let text=$("#chatInput").value.trim(),nick=$("#nick").value.trim()||localStorage.getItem("ogedNick")||"Аноним";if(!text)return;messages.push({nick,text});messages=messages.slice(-100);localStorage.setItem("ogedMessages",JSON.stringify(messages));$("#chatInput").value="";renderChat()}
+function esc(x){return x.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+$("#nick").value=localStorage.getItem("ogedNick")||"";
+function lickChicken(){const l=$("#lick");l.style.display="inline-block";l.classList.remove("lick");void l.offsetWidth;l.classList.add("lick");toast("👅 ВЫЛЕЖИ ДО БЛЕСКА")}
+const names=["skovorodya","vik_kor","Снежана","ОГЕД","Кустовой человек"];
+const memes=[
+"Когда тебе сказали «не трогай» — ты уже нажал.",
+"Снежана: 🗿. Все остальные: почему?",
+"vik_kor включил Каникулы в Огедово.",
+"skovorodya достал два мешка. Дары внутри.",
+"ЫЫЫ ОБЕЗЬЯНА 🐒",
+"ЗВОНОК? СБРОС.",
+"Fairy за 1000 жетонов — экономика работает.",
+"Кусты снова что-то скрывают."
+];
+const quotes=["«Ну всё, сброс.»","«ЫЫЫ»","«Каникулы в Огедово»","«Два мешка — дары»","«🗿»","«А где Fairy?»"];
+function generateMeme(){$("#memeResult").textContent=memes[Math.floor(Math.random()*memes.length)]}
+function generateQuote(){$("#quoteResult").textContent=quotes[Math.floor(Math.random()*quotes.length)]}
+function who(){$("#whoResult").textContent=names[Math.floor(Math.random()*names.length)]}
+let call={rejects:0,accepted:0,streak:0};
+function newCaller(){let n=names[Math.floor(Math.random()*3)];$("#caller").textContent=n;$("#callAvatar").textContent=n==="skovorodya"?"🍳":n==="vik_kor"?"💀":"🗿";$("#callReason").textContent=["Входящий из Огедово","Нужно срочно обсудить помидор","СБРОС ЗВОНКА DETECTED","Огузки построились"][Math.floor(Math.random()*4)]}
+function rejectCall(){call.rejects++;call.streak++;coins+=10;setCoins();$("#rejects").textContent=call.rejects;$("#streak").textContent=call.streak;$("#callMeme").textContent=memes[Math.floor(Math.random()*memes.length)];toast("📞 СБРОС! +10 🪙");newCaller()}
+function acceptCall(){call.accepted++;call.streak=0;$("#accepted").textContent=call.accepted;$("#streak").textContent=0;$("#callMeme").textContent="📱 Ты реально принял звонок. СОСАЛИТИ в шоке.";toast("📱 ЗВОНОК ПРИНЯТ");setTimeout(newCaller,1800)}
+function captchaWrong(btn){btn.animate([{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],300);toast("❌ НЕ ОГЕДКА. ЕЩЁ РАЗ.")}
+function captchaRight(){$("#captchaOk").classList.add("show");$("#captchaClose").style.display="block";localStorage.setItem("ogedCaptcha","1");}
+function closeCaptcha(){$("#captcha").classList.add("hidden")}
+function toast(t){let x=document.createElement("div");x.textContent=t;x.style.cssText="position:fixed;left:50%;bottom:140px;transform:translateX(-50%);z-index:300;background:#000;color:#fff;border:4px solid #fff;padding:12px 18px;font-family:Arial;font-weight:900;box-shadow:7px 7px #000";document.body.appendChild(x);setTimeout(()=>x.remove(),1800)}
+renderTracks();setCoins();renderChat();newCaller();
+if(localStorage.getItem("ogedCaptcha")==="1")$("#captcha").classList.add("hidden");
+$("#chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMsg()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#captcha").classList.contains("hidden"))closeCaptcha()});
+</script>
+</body>
+</html>
